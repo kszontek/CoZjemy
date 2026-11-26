@@ -1,0 +1,20 @@
+{
+  "name": "CoZjemy",
+  "organization": "com.example",
+  "bundleId": "com.example.CoZjemy",
+  "platform": "ios",
+  "displayName": "CoZjemy",
+  "version": "1.0",
+  "build": "1",
+  "deploymentTarget": "18.0",
+  "developmentRegion": "en",
+  "knownRegions": [
+    "en",
+    "Base"
+  ],
+  "info": {},
+  "scheme": {
+    "appLanguage": "system",
+    "appRegion": "system"
+  }
+}
