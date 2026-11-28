@@ -1,0 +1,12 @@
+# Xcode
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+DerivedData/
+build/
+.DS_Store
+
+# Swift Package Manager and WinSwift Studio build output
+.build/
+.swiftpm/

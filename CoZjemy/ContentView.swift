@@ -25,6 +25,9 @@ struct ContentView: View {
                 }
             }
             .padding()
+            .onReceive(NotificationCenter.default.publisher(for: .deviceDidShake)) { _ in
+                randomize()
+            }
             .navigationDestination(isPresented: $showRecipe) {
                 if let meal = meal {
                     Recipe(meal: meal)

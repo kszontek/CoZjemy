@@ -7,8 +7,6 @@
 
 import Foundation
 
-import Foundation
-
 struct Meals: Decodable {
     let meals: [Meal]?
 }
@@ -27,30 +25,30 @@ struct Meal: Decodable {
     let strMealThumb: String?
 
     let ingredients: [Ingredient]
-//https://stackoverflow.com/questions/64265867/how-to-parse-json-using-custom-decoder-init-with-incrementing-keys-in-swift
+
+    // https://stackoverflow.com/questions/64265867/how-to-parse-json-using-custom-decoder-init-with-incrementing-keys-in-swift
     init(from decoder: Decoder) throws {
-    let data = try [String: String?](from: decoder)
+        let data = try [String: String?](from: decoder)
 
-    idMeal = data["idMeal"] ?? nil
-    strMeal = data["strMeal"] ?? nil
-    strCategory = data["strCategory"] ?? nil
-    strInstructions = data["strInstructions"] ?? nil
-    strMealThumb = data["strMealThumb"] ?? nil
+        idMeal = data["idMeal"] ?? nil
+        strMeal = data["strMeal"] ?? nil
+        strCategory = data["strCategory"] ?? nil
+        strInstructions = data["strInstructions"] ?? nil
+        strMealThumb = data["strMealThumb"] ?? nil
 
-    var ingredientsArray: [Ingredient] = []
+        var ingredientsArray: [Ingredient] = []
 
-    for i in 1...20 {
-        let name = (data["strIngredient\(i)"] ?? nil) ?? ""
-        let measure = (data["strMeasure\(i)"] ?? nil) ?? ""
+        for i in 1...20 {
+            let name = (data["strIngredient\(i)"] ?? nil) ?? ""
+            let measure = (data["strMeasure\(i)"] ?? nil) ?? ""
 
-        if !name.isEmpty {
-            ingredientsArray.append(
-                Ingredient(id: i, name: name, measure: measure)
-            )
+            if !name.isEmpty {
+                ingredientsArray.append(
+                    Ingredient(id: i, name: name, measure: measure)
+                )
+            }
         }
+
+        ingredients = ingredientsArray
     }
-
-    ingredients = ingredientsArray
-
-}
 }

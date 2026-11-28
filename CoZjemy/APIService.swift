@@ -7,7 +7,6 @@
 
 import Foundation
 
-import FoundationNetworking
 struct APIService {
     func randomMeal() async -> Meal? {
         let url = URL(string: "https://www.themealdb.com/api/json/v1/1/random.php")!
