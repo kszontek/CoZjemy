@@ -22,14 +22,14 @@ struct ContentView: View {
         .font(.headline)
         .bold()
 
-    Picker("Kategoria", selection: $filter) {
+    Picker("Kategoria", selection: $filter) {//Picker to gotowy element SwiftUI od Apple do wybierania jednej opcji z kilku.
         Text("Wszystkie").tag("all")
         Text("Kurczak").tag("Chicken")
         Text("Wołowina").tag("Beef")
         Text("Makarony").tag("Pasta")
         Text("Wegetariańskie").tag("Vegetarian")
     }
-    .pickerStyle(.menu)
+   // .pickerStyle(.menu)
 }
  .padding()
 .frame(maxWidth: .infinity, alignment: .leading)
@@ -50,7 +50,7 @@ struct ContentView: View {
             }
             .padding()
             .navigationTitle("Co zjemy?").navigationBarTitleDisplayMode(.large)
-            .onReceive(NotificationCenter.default.publisher(for: .deviceDidShake)) { _ in
+            .onReceive(NotificationCenter.default.publisher(for: .deviceDidShake)) { _ in //NotificationCenter tyablica ogloszen domyslna //onreceive nasluchuje  czy  .deviceDidShake anda wiadomsoc
                 randomize()
             }
             .navigationDestination(isPresented: $showRecipe) {
@@ -63,18 +63,15 @@ struct ContentView: View {
 
     func randomize() {
         Task {
-            for _ in 0..<10 {
-                meal = await APIService().randomMeal()
-
-                if meal != nil {
-                    if filter == "all" || meal?.strCategory == filter {
-                        showRecipe = true
-                        return
-                    }
-                }
+            if filter == "all" {
+                meal = await APIService().randomMeal()                    // bez filtra: losuj z całej bazy
+            } else {
+                meal = await APIService().randomMeal(category: filter)    // z filtrem: losuj z kategorii
             }
 
-            print("Nie znaleziono przepisu")
+            if meal != nil {
+                showRecipe = true
+            }
         }
     }
 }
