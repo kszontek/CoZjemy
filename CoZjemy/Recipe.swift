@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import Kingfisher
 
 struct Recipe: View {
     let meal: Meal
@@ -13,11 +14,10 @@ struct Recipe: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                AsyncImage(url: URL(string: meal.strMealThumb ?? "")) { image in
-                    image.resizable().scaledToFit()
-                } placeholder: {
-                    ProgressView()
-                }
+                KFImage(URL(string: meal.strMealThumb ?? ""))
+                    .placeholder { ProgressView() }
+                    .resizable()
+                    .scaledToFit()
 
                 Text(meal.strMeal ?? "Brak danych")
                     .font(.title)
